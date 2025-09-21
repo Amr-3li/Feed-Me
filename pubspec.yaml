@@ -1,0 +1,70 @@
+name: restaurant
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  sizer: ^3.0.5
+  hexcolor: ^3.0.1
+  get_it: ^8.0.3
+  dartz: ^0.10.1
+  svg_flutter: ^0.0.1
+  bubble: ^1.2.1
+  emoji_picker_flutter: ^4.3.0
+  url_launcher: ^6.3.1
+  intl: ^0.18.1
+  dlibphonenumber: ^1.1.41
+  fl_chart: ^1.0.0
+  go_router: ^16.1.0
+  image_picker: ^1.1.2
+  bloc: ^9.0.0
+  smooth_page_indicator: ^1.2.1
+  cached_network_image: ^3.4.1
+  pin_code_fields: ^8.0.1
+  flutter_stripe: ^11.5.0
+  dio: ^5.8.0+1
+  flutter_bloc: ^9.1.1
+  lottie: ^3.3.1
+  geolocator: ^14.0.2
+  fluttertoast: ^8.2.12
+  google_maps_flutter: ^2.2.0
+  shared_preferences: ^2.5.3
+  flutter_secure_storage: ^9.2.4
+  modal_progress_hud_nsn: ^0.5.1
+  equatable: ^2.0.7
+  connectivity_plus: ^6.1.4
+  redacted: ^1.0.13
+  pusher_channels_flutter: ^2.4.0
+  dio_smart_retry: ^5.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_assets: ^0.0.6  # <- Make sure this is added under dev_dependencies
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/fonts/
+    - assets/images/
+
+  fonts:
+    - family: Sen
+      fonts:
+        - asset: assets/fonts/Sen/Sen-VariableFont_wght.ttf
+
+# 👇 This must be OUTSIDE the flutter block
+flutter_assets:
+  assets_path: assets/images/
+  output_path: lib/core/
+  filename: icons.dart

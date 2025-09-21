@@ -1,0 +1,64 @@
+import 'package:dio/dio.dart';
+import 'package:get_it/get_it.dart';
+import 'package:restaurant/core/utils/constant_text.dart';
+import 'package:restaurant/core/helper/dio_with_auth.dart';
+import 'package:restaurant/core/network/network_info.dart';
+
+import 'package:restaurant/features/address/data/repo/get_addresses/get_addresses_repo_implemation.dart';
+import 'package:restaurant/features/address/presentaion/manger/get_addresses/get_addresses_cubit.dart';
+import 'package:restaurant/features/cart/data/repository/cart_repository.dart';
+import 'package:restaurant/features/cart/data/services/cart_services.dart';
+import 'package:restaurant/features/cart/presentation/cubit/cart_cubit.dart';
+import 'package:restaurant/features/chief_part/notification/data/api_services/notification_api_services.dart';
+import 'package:restaurant/features/chief_part/notification/data/repository/notification_repository.dart';
+import 'package:restaurant/features/payment/data/repository/payment_repository.dart';
+import 'package:restaurant/features/payment/presentaion/cubit/payment_cubit.dart';
+import 'package:restaurant/features/chief_part/notification/presentation/cubit/notification_cubit.dart';
+import '../../features/home/data/repository/category_repository.dart';
+import '../../features/home/data/repository/resturant_repository.dart';
+import '../../features/home/presentation/cubit/category/category_cubit.dart';
+import '../../features/home/presentation/cubit/resturant/resturant_cubit.dart';
+
+final sl = GetIt.instance;
+
+void setupLocator() {
+  sl.registerLazySingleton<Dio>(
+    () => Dio(
+      BaseOptions(
+        baseUrl: 'https://api.stripe.com/v1/',
+        headers: {
+          'Authorization': 'Bearer ${APIKey.stripeSecretKey}',
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+      ),
+    ),
+    instanceName: 'stripeDio',
+  );
+
+  sl.registerLazySingleton<Dio>(() => createDioWithAuth());
+  sl.registerLazySingleton(() => CartApiServices());
+  sl.registerLazySingleton(() => CartRepository(sl<CartApiServices>()));
+  sl.registerLazySingleton(
+    () => CartCubit(cartRepository: sl<CartRepository>()),
+  );
+  sl.registerLazySingleton(() => NotificationServicesApi());
+  sl.registerLazySingleton(
+    () => NotificationRepository(apiService: sl<NotificationServicesApi>()),
+  );
+  sl.registerLazySingleton(
+    () => NotificationCubit(repository: sl<NotificationRepository>()),
+  );
+  sl.registerLazySingleton(() => GetAddressesRepoImplementation());
+  sl.registerLazySingleton(
+    () => GetAddressesCubit(sl<GetAddressesRepoImplementation>()),
+  );
+  sl.registerLazySingleton(() => CategoryRepository());
+  sl.registerFactory(() => CategoryCubit(sl<CategoryRepository>()));
+  sl.registerLazySingleton(() => PaymentRepository());
+  sl.registerFactory(() => PaymentCubit(sl<PaymentRepository>()));
+  sl.registerLazySingleton(() => RestaurantRepository());
+  sl.registerLazySingleton(() => RestaurantCubit(sl()));
+
+  // Registering the NetworkInfo
+  sl.registerLazySingleton(() => NetworkInfo());
+}
